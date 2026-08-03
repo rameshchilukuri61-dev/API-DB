@@ -16,3 +16,5 @@ class Cloth(Base):
 
     def __repr__(self):
         return f"<Cloth(id={self.id}, name='{self.name}')>"
+
+    
