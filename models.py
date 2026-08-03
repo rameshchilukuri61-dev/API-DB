@@ -1,7 +1,5 @@
 from sqlalchemy import Column, Integer, String, Float
 from database import Base
-
-
 class Cloth(Base):
     __tablename__ = "clothes"
 
