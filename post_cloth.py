@@ -1,45 +1,45 @@
 import requests
 
-url = "http://127.0.0.1:8000/clothes/"
 
-id=int(input("enter a number: "))
+url = "http://127.0.0.1:8000/register_user"
 
-name=input("enter a name: ")
 
-brand=input("enter brand: ")
+# User details
+username = input("Enter username: ")
+email = input("Enter email: ")
+password = input("Enter password: ")
 
-category=input("enter a category: ")
+is_admin = (
+    input("Enter is_admin (True/False): ")
+    .strip()
+    .lower()
+    == "true"
+)
 
-size=input("enter size: ")
+is_active = (
+    input("Enter is_active (True/False): ")
+    .strip()
+    .lower()
+    == "true"
+)
 
-colour=input("enter colour: ")
 
-price=input("enter price: ")
-
-quantity=input("enter no of quantity: ")
-
+# Request data
 data = {
-    "id":id,
-    "name": name,
-    "brand": brand,
-    "category": category,
-    "size": size,
-    "color": colour,
-    "price": price,
-    "quantity": quantity
+    "username": username,
+    "email": email,
+    "password": password,
+    "is_admin": is_admin,
+    "is_active": is_active
 }
 
 
-response = requests.post(url, json=data)
+# Send POST request
+response = requests.post(
+    url,
+    json=data
+)
 
-print("Status Code:", response.status_code)
-print("Response:", response.json())
 
-
-# import requests
-
-# url = "http://127.0.0.1:8000/clothes/2"
-
-# response = requests.delete(url)
-
-# print(response.status_code)
+print("\nStatus Code:", response.status_code)
+print("Response:", response.text)
